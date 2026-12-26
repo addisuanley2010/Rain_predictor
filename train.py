@@ -23,3 +23,14 @@ model.fit(X_train, y_train)
 print("Training days:", len(train))
 print("Testing days:", len(test))
 print("Model trained!")
+
+
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+predictions = model.predict(X_test)
+baseline = (X_test["PRECTOTCORR"] >= 1).astype(int)
+
+print("Model accuracy:", round(accuracy_score(y_test, predictions) * 100, 1))
+print("Baseline accuracy:", round(accuracy_score(y_test, baseline) * 100, 1))
+print(confusion_matrix(y_test, predictions))
+print(classification_report(y_test, predictions, target_names=["No rain", "Rain"]))
