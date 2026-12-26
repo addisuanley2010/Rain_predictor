@@ -1,1 +1,1 @@
-# Rain_predictor
+A beginner machine learning project that predicts whether it will rain tomorrow in Tulu Awuliya, South Wollo, Ethiopia, using NASA POWER weather data and scikit-learn.
